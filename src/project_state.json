@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "U.S.-based social connection app for moms and dads experiencing loneliness, featuring a real-time map of active users and an instant 'In Need of a Friend' chat for judgment-free conversations.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Soft, calming app logo mark featuring two abstract parent silhouettes with a warm heart accent (app-logo.dim_512x512.png)\n- Stylized U.S. map silhouette with subtle texture and warm neutral tones suitable as a background layer (us-map-bg.dim_1600x1000.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-core-app-experience-for-a-u-s-based-social-connection-platform-targeted-at-moms-and-dads-experiencing-loneliness-including-onboarding-navigation-and-primary-screens-for-map-and-chat",
+      "title": "Create the core app experience for a U.S.-based social connection platform targeted at moms and dads experiencing loneliness, including onboarding, navigation, and primary screens for Map and Chat.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-and-associate-an-authenticated-principal-with-an-in-app-user-profile",
+      "title": "Implement authentication using Internet Identity and associate an authenticated principal with an in-app user profile.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-profiles-containing-at-minimum-display-name-parent-role-mom-dad-other-u-s-location-input-state-optional-city-and-an-availability-status-for-appearing-as-active-on-the-map",
+      "title": "Implement user profiles containing at minimum: display name, parent role (Mom/Dad/Other), U.S. location input (state + optional city), and an availability status for appearing as active on the map.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-u-s-focused-glowing-activity-map-view-that-displays-currently-active-users-as-glowing-markers-refreshed-periodically-to-approximate-real-time-updates-without-websockets",
+      "title": "Build a U.S.-focused glowing activity map view that displays currently active users as glowing markers, refreshed periodically to approximate real-time updates without WebSockets.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-in-need-of-a-friend-instant-chat-feature-that-matches-a-user-with-an-available-active-user-or-a-queue-and-enables-a-simple-judgment-free-1-1-conversation-thread-with-periodic-refresh-polling",
+      "title": "Implement an “In Need of a Friend” instant chat feature that matches a user with an available active user (or a queue) and enables a simple, judgment-free 1:1 conversation thread with periodic refresh (polling).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-lightweight-judgment-free-ux-guardrails-a-visible-short-conversation-guideline-and-quick-actions-to-end-chat-and-report-block-the-current-chat-partner-with-server-side-enforcement-of-block-for-future-matching",
+      "title": "Add lightweight “judgment-free” UX guardrails: a visible short conversation guideline, and quick actions to end chat and report/block the current chat partner (with server-side enforcement of block for future matching).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-non-blue-non-purple-visual-theme-colors-typography-spacing-and-component-styling-appropriate-for-a-calm-supportive-social-app-and-enforce-it-consistently-across-onboarding-map-and-chat-screens",
+      "title": "Define and apply a coherent, non-blue/non-purple visual theme (colors, typography, spacing, and component styling) appropriate for a calm, supportive social app, and enforce it consistently across onboarding, map, and chat screens.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-empty-loading-error-states-for-map-and-chat-flows-including-waiting-for-a-friend-state-and-ensure-the-app-remains-functional-with-no-other-users-online",
+      "title": "Add basic empty/loading/error states for map and chat flows (including “waiting for a friend” state) and ensure the app remains functional with no other users online.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-image-assets-and-render-them-from-the-frontend-as-static-files-under-frontend-public-assets-generated",
+      "title": "Generate and include required static image assets, and render them from the frontend as static files under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a U.S.-based social connection app for moms and dads experiencing loneliness",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Real-time glowing map indicating active users",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "“In Need of a Friend” instant chat for judgment-free conversations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create a minimal backend API (Motoko single-actor) to support: user profile CRUD, activity heartbeats/visibility, active-user listing, matchmaking/queueing, chat session lifecycle, message send/list, blocking, and reporting.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "U.S.-based social connection app for lonely moms & dads with live activity map and instant friend chat",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,287 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T21:39:59.366Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 10,
+    "implemented": 9,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create the core app experience for a U.S.-based social connection platform targeted at moms and dads experiencing loneliness, including onboarding, navigation, and primary screens for Map and Chat.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/index.css",
+          "frontend/src/components/AppShell.tsx",
+          "frontend/src/screens/MapScreen.tsx",
+          "frontend/src/screens/ChatScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/index.css",
+          "frontend/src/components/AppShell.tsx",
+          "frontend/src/screens/MapScreen.tsx",
+          "frontend/src/screens/ChatScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Generate and include required static image assets, and render them from the frontend as static files under frontend/public/assets/generated.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "frontend/public/assets/generated/us-map-bg.dim_1600x1000.png",
+          "frontend/src/components/AuthGate.tsx",
+          "frontend/src/components/ActivityMap.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "frontend/public/assets/generated/us-map-bg.dim_1600x1000.png",
+          "frontend/src/components/AuthGate.tsx",
+          "frontend/src/components/ActivityMap.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement authentication using Internet Identity and associate an authenticated principal with an in-app user profile.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AuthGate.tsx",
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/SignedInStatus.tsx",
+          "frontend/src/hooks/useCurrentUserProfile.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AuthGate.tsx",
+          "frontend/src/components/SignedInStatus.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement user profiles containing at minimum: display name, parent role (Mom/Dad/Other), U.S. location input (state + optional city), and an availability status for appearing as active on the map.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/ProfileEditor.tsx",
+          "frontend/src/constants/usStates.ts",
+          "frontend/src/hooks/useUpdateAvailability.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/ProfileEditor.tsx",
+          "frontend/src/constants/usStates.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Build a U.S.-focused glowing activity map view that displays currently active users as glowing markers, refreshed periodically to approximate real-time updates without WebSockets.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ActivityMap.tsx",
+          "frontend/src/hooks/useActiveUsers.ts",
+          "frontend/src/hooks/useHeartbeat.ts",
+          "frontend/src/constants/usStateCoordinates.ts",
+          "frontend/src/screens/MapScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ActivityMap.tsx",
+          "frontend/src/constants/usStateCoordinates.ts",
+          "frontend/src/screens/MapScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement an “In Need of a Friend” instant chat feature that matches a user with an available active user (or a queue) and enables a simple, judgment-free 1:1 conversation thread with periodic refresh (polling).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/backend.d.ts",
+          "frontend/src/hooks/useMatchmaking.ts",
+          "frontend/src/hooks/useChatThread.ts",
+          "frontend/src/components/ChatThread.tsx",
+          "frontend/src/components/NeedFriendPanel.tsx",
+          "frontend/src/screens/ChatScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/backend.d.ts",
+          "frontend/src/screens/ChatScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Add lightweight “judgment-free” UX guardrails: a visible short conversation guideline, and quick actions to end chat and report/block the current chat partner (with server-side enforcement of block for future matching).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ChatGuidelines.tsx",
+          "frontend/src/components/ChatSafetyActions.tsx",
+          "frontend/src/hooks/useSafetyActions.ts",
+          "frontend/src/backend.d.ts",
+          "frontend/src/components/ChatThread.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/backend.d.ts"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Define and apply a coherent, non-blue/non-purple visual theme (colors, typography, spacing, and component styling) appropriate for a calm, supportive social app, and enforce it consistently across onboarding, map, and chat screens.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/AppShell.tsx",
+          "frontend/src/components/ActivityMap.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/AppShell.tsx",
+          "frontend/src/components/ActivityMap.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create a minimal backend API (Motoko single-actor) to support: user profile CRUD, activity heartbeats/visibility, active-user listing, matchmaking/queueing, chat session lifecycle, message send/list, blocking, and reporting.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Add basic empty/loading/error states for map and chat flows (including “waiting for a friend” state) and ensure the app remains functional with no other users online.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AsyncState.tsx",
+          "frontend/src/screens/MapScreen.tsx",
+          "frontend/src/screens/ChatScreen.tsx",
+          "frontend/src/hooks/useActiveUsers.ts",
+          "frontend/src/hooks/useChatThread.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/screens/MapScreen.tsx",
+          "frontend/src/screens/ChatScreen.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/app-logo.dim_512x512.png",
+    "frontend/public/assets/generated/us-map-bg.dim_1600x1000.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/ActivityMap.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/AuthGate.tsx",
+    "frontend/src/components/ProfileEditor.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/SignedInStatus.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/constants/usStateCoordinates.ts",
+    "frontend/src/constants/usStates.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/ChatScreen.tsx",
+    "frontend/src/screens/MapScreen.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

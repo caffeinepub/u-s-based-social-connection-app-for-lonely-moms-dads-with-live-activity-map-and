@@ -1,0 +1,214 @@
+{
+  "kind": "build_request",
+  "title": "U.S.-based social connection app for lonely moms & dads with live activity map and instant friend chat",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the core app experience for a U.S.-based social connection platform targeted at moms and dads experiencing loneliness, including onboarding, navigation, and primary screens for Map and Chat.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a U.S.-based social connection app for moms and dads experiencing loneliness."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App loads to an onboarding/login flow and then a main shell with navigation to Map and Chat areas.",
+        "All user-facing text is in English.",
+        "Primary flows are usable on mobile and desktop (responsive layout)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement authentication using Internet Identity and associate an authenticated principal with an in-app user profile.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a U.S.-based social connection app for moms and dads experiencing loneliness."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in via Internet Identity before accessing Map/Chat features.",
+        "Backend stores a user record keyed by caller principal.",
+        "Frontend shows the signed-in state and provides a sign-out action."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement user profiles containing at minimum: display name, parent role (Mom/Dad/Other), U.S. location input (state + optional city), and an availability status for appearing as active on the map.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "U.S.-based social connection app for moms and dads experiencing loneliness."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can create/update profile fields (display name, role, state, optional city).",
+        "Backend persists the profile and returns it correctly after refresh/re-login.",
+        "User can toggle an “Active / Visible on map” status."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a U.S.-focused glowing activity map view that displays currently active users as glowing markers, refreshed periodically to approximate real-time updates without WebSockets.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "real-time glowing map indicating active users"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Map view displays a U.S. map visualization with visible state boundaries or a clear U.S. silhouette.",
+        "Active users appear as glowing points/markers positioned based on their chosen state (and optional city if provided), with jitter/offset to avoid perfect overlap.",
+        "The list of active users refreshes on an interval (polling) and the UI updates without a full page reload.",
+        "User can turn visibility on/off and see their marker appear/disappear accordingly after the next refresh.",
+        "Backend exposes a query to fetch active users and an update to set/touch activity (e.g., lastActive timestamp)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement an “In Need of a Friend” instant chat feature that matches a user with an available active user (or a queue) and enables a simple, judgment-free 1:1 conversation thread with periodic refresh (polling).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "an “In Need of a Friend” chat feature that enables instant, judgment-free conversations."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can tap “In Need of a Friend” to start a chat request.",
+        "Backend either (a) pairs the requester with another waiting user or (b) places them in a waiting queue until matched.",
+        "Once matched, both users see a 1:1 chat thread where they can send and receive messages.",
+        "Chat UI refreshes messages on an interval (polling) and shows new messages without manual refresh.",
+        "User can end the chat; ended chats stop accepting new messages.",
+        "Backend persists chat sessions and messages and enforces that only participants can read/write their chat."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add lightweight “judgment-free” UX guardrails: a visible short conversation guideline, and quick actions to end chat and report/block the current chat partner (with server-side enforcement of block for future matching).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "judgment-free conversations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat screen displays brief, neutral guidelines (e.g., be kind, respect privacy).",
+        "User can end the chat at any time from the UI.",
+        "User can block the current chat partner; blocked users are not matched again by the backend.",
+        "User can submit a simple report reason; backend stores the report entry for later review (no admin UI required)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Define and apply a coherent, non-blue/non-purple visual theme (colors, typography, spacing, and component styling) appropriate for a calm, supportive social app, and enforce it consistently across onboarding, map, and chat screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a U.S.-based social connection app for moms and dads experiencing loneliness."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme uses a cohesive palette that is not dominated by blue/purple.",
+        "Buttons, inputs, cards, and headings follow consistent styling throughout the app.",
+        "Map markers visually read as “glowing” and match the overall theme."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a minimal backend API (Motoko single-actor) to support: user profile CRUD, activity heartbeats/visibility, active-user listing, matchmaking/queueing, chat session lifecycle, message send/list, blocking, and reporting.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "real-time glowing map indicating active users",
+          "“In Need of a Friend” chat feature"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All backend logic is implemented within the single main actor.",
+        "APIs exist for the frontend to: upsert/get profile, set visibility, heartbeat/touch lastActive, list active users, request match, get chat state, send message, list messages, end chat, block user, submit report.",
+        "Authorization checks ensure only the owning principal can modify their profile and only chat participants can access the chat/messages.",
+        "Active user listing excludes users whose lastActive is older than a defined cutoff (e.g., a few minutes)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add basic empty/loading/error states for map and chat flows (including “waiting for a friend” state) and ensure the app remains functional with no other users online.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "instant, judgment-free conversations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Map shows a helpful empty state if there are no active users.",
+        "Chat shows a clear “waiting to be matched” state and allows canceling the request.",
+        "Network/actor errors are surfaced in a user-friendly way (English), with a retry option."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Generate and include required static image assets, and render them from the frontend as static files under frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "real-time glowing map indicating active users"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are present under frontend/public/assets/generated and are referenced directly by the frontend (not served via backend).",
+        "Images display correctly in the UI (no broken links)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must follow single-actor architecture; keep all Motoko logic in the main actor file.",
+    "Do not use WebSockets or real-time socket frameworks; implement “real-time” behavior via polling/refresh intervals.",
+    "Do not edit files under frontend immutablePaths; compose existing UI components instead.",
+    "No third-party authentication beyond Internet Identity.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Global (non-U.S.) mapping or international location support.",
+    "True real-time chat/map updates via WebSockets or push notifications.",
+    "Integration with external geolocation/maps APIs (e.g., Google Maps) or device GPS.",
+    "Group chats, forums, or social media-style feeds."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Soft, calming app logo mark featuring two abstract parent silhouettes with a warm heart accent (app-logo.dim_512x512.png)",
+      "Stylized U.S. map silhouette with subtle texture and warm neutral tones suitable as a background layer (us-map-bg.dim_1600x1000.png)"
+    ],
+    "edits": []
+  }
+}

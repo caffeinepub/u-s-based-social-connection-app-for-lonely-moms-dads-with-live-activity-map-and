@@ -1,0 +1,326 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Lonely Parents (US) — Activity Map + Instant Friend Chat",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build the core app shell with onboarding, authenticated gating, and primary Map/Chat screens with responsive navigation.",
+      "acceptanceCriteria": [
+        "App loads to an onboarding/login flow and then a main shell with navigation to Map and Chat areas.",
+        "All user-facing text is in English.",
+        "Primary flows are usable on mobile and desktop (responsive layout)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app composition: onboarding/login gating, profile-setup gating, and the main responsive shell with navigation between Map and Chat screens (no orphan screens). Use shadcn-ui layout primitives (e.g., Card/Button/Tabs/Sheet) to speed up consistent UI styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the global stylesheet imported by main.tsx, including base typography, layout defaults, and shared utility classes needed by the shell (English-only UI). Keep responsive-friendly defaults (mobile-first)."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a reusable shell component for authenticated users: header (app branding + signed-in status), primary navigation (Map/Chat), and a content area. Use shadcn-ui components for consistent navigation and header controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/MapScreen.tsx",
+          "operation": "create",
+          "description": "Create the Map primary screen container that hosts the U.S.-focused glowing activity map view and its controls (visibility toggle, refresh state)."
+        },
+        {
+          "path": "frontend/src/screens/ChatScreen.tsx",
+          "operation": "create",
+          "description": "Create the Chat primary screen container that hosts the instant “In Need of a Friend” flow, waiting state, active chat thread, and chat controls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Integrate Internet Identity authentication, show signed-in state, and gate Map/Chat behind sign-in while associating the principal with an in-app profile.",
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in via Internet Identity before accessing Map/Chat features.",
+        "Backend stores a user record keyed by caller principal.",
+        "Frontend shows the signed-in state and provides a sign-out action."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an AuthGate wrapper that requires Internet Identity before rendering Map/Chat. It should show a friendly onboarding/login screen when unauthenticated and render children when authenticated. Use the authorization component guidance for Internet Identity login/logout UX and cache clearing; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button that uses the Internet Identity hook and clears React Query cache on logout (per authorization component guidance). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SignedInStatus.tsx",
+          "operation": "create",
+          "description": "Create a compact signed-in status UI that displays the user display name (not the principal) and a sign-out action. Use authorization component guidance to avoid showing principal IDs directly; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch the current caller profile after authentication using the backend capability for getCallerUserProfile, following the authorization component guidance to prevent profile setup modal flash (actor dependency-aware loading states). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement create/update user profile UI and persistence for display name, parent role, U.S. location (state + optional city), and availability visibility toggle.",
+      "acceptanceCriteria": [
+        "User can create/update profile fields (display name, role, state, optional city).",
+        "Backend persists the profile and returns it correctly after refresh/re-login.",
+        "User can toggle an “Active / Visible on map” status."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup modal (or full-screen step) that collects display name, parent role (Mom/Dad/Other), and U.S. state + optional city, then saves via the backend capability for saveCallerUserProfile. Use shadcn-ui Dialog/Form/Input/Select components for consistent UX; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileEditor.tsx",
+          "operation": "create",
+          "description": "Create an in-app profile editor (accessible from Map/Chat shell) to update display name, role, state/city, and visibility. Use shadcn-ui components for forms and toggles; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/constants/usStates.ts",
+          "operation": "create",
+          "description": "Add a U.S. states list constant for state selection (U.S.-only, English labels)."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateAvailability.ts",
+          "operation": "create",
+          "description": "Create a mutation hook that toggles the user’s availability/visibility using the backend capability updateAvailability, and invalidates relevant queries (current profile + active users)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire profile gating: after successful authentication, fetch current profile and show ProfileSetupModal when missing; otherwise proceed to main shell. Use authorization component guidance for dependency-aware loading to avoid UI flashing; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create a U.S.-focused glowing activity map view that polls for active users and renders glowing markers by state/city with jitter to reduce overlap.",
+      "acceptanceCriteria": [
+        "Map view displays a U.S. map visualization with visible state boundaries or a clear U.S. silhouette.",
+        "Active users appear as glowing points/markers positioned based on their chosen state (and optional city if provided), with jitter/offset to avoid perfect overlap.",
+        "The list of active users refreshes on an interval (polling) and the UI updates without a full page reload.",
+        "User can turn visibility on/off and see their marker appear/disappear accordingly after the next refresh.",
+        "Backend exposes a query to fetch active users and an update to set/touch activity (e.g., lastActive timestamp)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ActivityMap.tsx",
+          "operation": "create",
+          "description": "Create the U.S. activity map visualization component using the static U.S. silhouette background and overlay glowing markers for active users. Markers should be positioned via a simple state-to-coordinate mapping with optional city-based minor offset and randomized jitter to avoid perfect overlap. Use shadcn-ui Tooltip/Popover for marker hover/tap details; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useActiveUsers.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that polls for active users using the backend capability getActiveUsers (e.g., refetchInterval) and returns loading/empty/error-ready state for the UI."
+        },
+        {
+          "path": "frontend/src/hooks/useHeartbeat.ts",
+          "operation": "create",
+          "description": "Create a hook to periodically call the backend capability heartbeat while the user is authenticated and/or while Map/Chat is active, without WebSockets (interval-based)."
+        },
+        {
+          "path": "frontend/src/constants/usStateCoordinates.ts",
+          "operation": "create",
+          "description": "Add a lightweight mapping of U.S. state abbreviations/names to approximate x/y coordinates relative to the U.S. silhouette image for marker placement (no external map APIs)."
+        },
+        {
+          "path": "frontend/src/screens/MapScreen.tsx",
+          "operation": "modify",
+          "description": "Wire ActivityMap + polling into the Map screen, including a visibility toggle (updateAvailability), a manual refresh action, and ensuring marker appearance/disappearance follows the next poll. Use shadcn-ui Button/Switch/Card for consistent controls; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement an instant 1:1 chat experience: request match, show waiting queue state, poll for chat updates/messages, allow send and end chat.",
+      "acceptanceCriteria": [
+        "User can tap “In Need of a Friend” to start a chat request.",
+        "Backend either (a) pairs the requester with another waiting user or (b) places them in a waiting queue until matched.",
+        "Once matched, both users see a 1:1 chat thread where they can send and receive messages.",
+        "Chat UI refreshes messages on an interval (polling) and shows new messages without manual refresh.",
+        "User can end the chat; ended chats stop accepting new messages.",
+        "Backend persists chat sessions and messages and enforces that only participants can read/write their chat."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Extend the frontend backend interface typings to include chat/matchmaking lifecycle and message read/write capabilities required by the chat screens (so the frontend can compile once backend capabilities exist). Keep names aligned with the backend capability surface. No backend code changes in this plan."
+        },
+        {
+          "path": "frontend/src/hooks/useMatchmaking.ts",
+          "operation": "create",
+          "description": "Create hooks/mutations for starting a chat request and canceling it, plus a polling query for matchmaking status using the backend capabilities for matchmaking/queueing."
+        },
+        {
+          "path": "frontend/src/hooks/useChatThread.ts",
+          "operation": "create",
+          "description": "Create polling queries for current chat session state and messages, plus a mutation for sending a message and a mutation for ending the chat, using interval polling (no WebSockets)."
+        },
+        {
+          "path": "frontend/src/components/ChatThread.tsx",
+          "operation": "create",
+          "description": "Create the 1:1 chat thread UI: message list, composer input, send button, and periodic refresh indicators. Use shadcn-ui Input/Button/ScrollArea components for consistent chat layout; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/NeedFriendPanel.tsx",
+          "operation": "create",
+          "description": "Create the “In Need of a Friend” panel with CTA, waiting state, cancel action, and transition into the active ChatThread when matched. Use shadcn-ui components for consistent states; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/ChatScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the matchmaking and chat thread components into the Chat screen, including polling-based updates and clean teardown when the chat ends."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add judgment-free chat guardrails: guidelines text, end chat, block, and report actions (with backend-enforced block for future matching).",
+      "acceptanceCriteria": [
+        "Chat screen displays brief, neutral guidelines (e.g., be kind, respect privacy).",
+        "User can end the chat at any time from the UI.",
+        "User can block the current chat partner; blocked users are not matched again by the backend.",
+        "User can submit a simple report reason; backend stores the report entry for later review (no admin UI required)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChatGuidelines.tsx",
+          "operation": "create",
+          "description": "Create a small, always-visible guidelines component for the chat screen (English, short, neutral, privacy-respecting). Use shadcn-ui Alert component styling where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ChatSafetyActions.tsx",
+          "operation": "create",
+          "description": "Create end-chat, block-user, and report-user actions for the active chat (including confirmation + optional report reason). Use shadcn-ui Dialog/DropdownMenu/Button components for consistent UX; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSafetyActions.ts",
+          "operation": "create",
+          "description": "Create mutations for end chat, block partner, and submit report reason using the backend capabilities (with user-friendly error handling)."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Extend typings to include block and report backend capabilities used by ChatSafetyActions (so the frontend can compile once backend capabilities exist)."
+        },
+        {
+          "path": "frontend/src/components/ChatThread.tsx",
+          "operation": "modify",
+          "description": "Wire ChatGuidelines and ChatSafetyActions into the chat UI so they are visible and usable during an active conversation. Use shadcn-ui composition patterns; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Define and apply a calm, supportive non-blue/non-purple theme and ensure consistent styling across onboarding, map, and chat (including glowing markers).",
+      "acceptanceCriteria": [
+        "Theme uses a cohesive palette that is not dominated by blue/purple.",
+        "Buttons, inputs, cards, and headings follow consistent styling throughout the app.",
+        "Map markers visually read as “glowing” and match the overall theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global design tokens (CSS variables used by Tailwind/shadcn-ui) for a warm neutral + soft green/orange accent palette (avoid blue/purple dominance), set typography defaults, and add a reusable glow style for map markers consistent with the theme."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update/extend Tailwind theme configuration to support the chosen calm palette and any needed boxShadow/animation utilities for a consistent glow effect across components."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Apply consistent spacing/typography and component styling in the shell header/nav using shadcn-ui components to ensure the theme is consistently enforced; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ActivityMap.tsx",
+          "operation": "modify",
+          "description": "Ensure markers use the global glow styles and theme colors so they clearly read as “glowing” without introducing blue/purple dominance."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add loading/empty/error states for Map and Chat (including waiting-to-match) and keep the app functional when no other users are online.",
+      "acceptanceCriteria": [
+        "Map shows a helpful empty state if there are no active users.",
+        "Chat shows a clear “waiting to be matched” state and allows canceling the request.",
+        "Network/actor errors are surfaced in a user-friendly way (English), with a retry option."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AsyncState.tsx",
+          "operation": "create",
+          "description": "Create reusable UI for loading/empty/error states (English text + retry support). Use shadcn-ui Skeleton/Alert/Button components to keep visuals consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/MapScreen.tsx",
+          "operation": "modify",
+          "description": "Add: loading skeleton, empty state when getActiveUsers returns none, and error state with retry for map polling failures. Ensure the screen remains useful if the user is the only one online."
+        },
+        {
+          "path": "frontend/src/screens/ChatScreen.tsx",
+          "operation": "modify",
+          "description": "Add: clear waiting-to-match state, cancel action, error states with retry for matchmaking/chat polling, and an empty/no-match-yet explanation so the app remains functional with no other users online."
+        },
+        {
+          "path": "frontend/src/hooks/useActiveUsers.ts",
+          "operation": "modify",
+          "description": "Ensure the active users polling hook exposes error details in a UI-friendly way and supports manual retry/invalidation from the screen."
+        },
+        {
+          "path": "frontend/src/hooks/useChatThread.ts",
+          "operation": "modify",
+          "description": "Ensure chat polling hooks gracefully handle missing/ended chats, expose errors for user-friendly rendering, and stop polling when appropriate (e.g., chat ended)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add required generated static images under frontend/public/assets/generated and reference them from the UI as static assets.",
+      "acceptanceCriteria": [
+        "Generated images are present under frontend/public/assets/generated and are referenced directly by the frontend (not served via backend).",
+        "Images display correctly in the UI (no broken links)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static logo asset at the exact path frontend/public/assets/generated/app-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/us-map-bg.dim_1600x1000.png",
+          "operation": "create",
+          "description": "Add the generated static U.S. map silhouette background at the exact path frontend/public/assets/generated/us-map-bg.dim_1600x1000.png."
+        },
+        {
+          "path": "frontend/src/components/AuthGate.tsx",
+          "operation": "modify",
+          "description": "Reference and render the static logo image from frontend/public/assets/generated/app-logo.dim_512x512.png within the onboarding/login UI (ensure no broken links)."
+        },
+        {
+          "path": "frontend/src/components/ActivityMap.tsx",
+          "operation": "modify",
+          "description": "Reference and render the static map background image from frontend/public/assets/generated/us-map-bg.dim_1600x1000.png as the map’s base layer (ensure no broken links)."
+        }
+      ]
+    }
+  ]
+}

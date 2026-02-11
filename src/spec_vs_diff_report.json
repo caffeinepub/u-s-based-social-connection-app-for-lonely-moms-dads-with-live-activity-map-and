@@ -1,0 +1,99 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T21:39:59.363Z",
+  "summary": "Diff adds a new Motoko single-actor backend with user profile storage and an active-users query, plus a new frontend app shell with Internet Identity gating, profile setup/editing, a polling-based U.S. activity map with glowing markers, and a calm warm theme. The chat feature is currently a placeholder and multiple backend/API requirements (matchmaking, chat lifecycle, block/report) are not evidenced in the diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Implement an “In Need of a Friend” instant chat feature with matchmaking/queueing, 1:1 chat thread, polling refresh, end chat, persistence, and participant-only access.",
+      "reason": "Chat UI is explicitly a placeholder (“Coming Soon”) and no matchmaking/chat session/message APIs are evidenced in the backend snippet.",
+      "evidence": [
+        "frontend/src/screens/ChatScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Add judgment-free chat guardrails (guidelines) and quick actions to end chat and report/block partner, with server-side block enforcement and report storage.",
+      "reason": "No chat experience exists yet (placeholder screen), and no backend block/report storage or enforcement is evidenced.",
+      "evidence": [
+        "frontend/src/screens/ChatScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Backend API must support: visibility/heartbeat, active-user listing, matchmaking/queueing, chat session lifecycle, message send/list, end chat, block user, submit report, with auth checks and inactive cutoff.",
+      "reason": "Backend snippet only shows profile get/save and getActiveUsers with a 5-minute cutoff; required APIs for heartbeat/touch, update visibility, matchmaking, chat/message operations, block, and report are not evidenced in the provided diff summary.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Add empty/loading/error states for map and chat flows (including “waiting for a friend” + cancel), and remain functional when no other users are online.",
+      "reason": "Map shows loading and error handling, but the required chat waiting/matching/cancel states are not implemented because chat is a placeholder.",
+      "evidence": [
+        "frontend/src/screens/MapScreen.tsx",
+        "frontend/src/screens/ChatScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Generate and include required static image assets under frontend/public/assets/generated and reference them from the frontend.",
+      "reason": "Frontend references the required generated image paths, but the diff summary does not show the actual image files being added under frontend/public/assets/generated (they may be in omitted files, but there is no direct evidence here).",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/AuthGate.tsx",
+        "frontend/src/components/ActivityMap.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin-token-based access control initialization via URL parameter (caffeineAdminToken) and backend access-control mixin initialization.",
+      "reason": "BuildRequest specifies Internet Identity auth only and does not request an additional admin secret/token initialization mechanism.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer attribution link to caffeine.ai with tracking parameters.",
+      "reason": "Not requested by the BuildRequest requirements or acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ActivityMap.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/AuthGate.tsx",
+    "frontend/src/components/ProfileEditor.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/SignedInStatus.tsx",
+    "frontend/src/constants/usStateCoordinates.ts",
+    "frontend/src/constants/usStates.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/ChatScreen.tsx",
+    "frontend/src/screens/MapScreen.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

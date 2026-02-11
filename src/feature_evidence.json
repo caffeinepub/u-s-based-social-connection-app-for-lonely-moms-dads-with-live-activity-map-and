@@ -1,0 +1,189 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-core-app-experience-for-a-u-s-based-social-connection-platform-targeted-at-moms-and-dads-experiencing-loneliness-including-onboarding-navigation-and-primary-screens-for-map-and-chat",
+      "featureTitle": "Create the core app experience for a U.S.-based social connection platform targeted at moms and dads experiencing loneliness, including onboarding, navigation, and primary screens for Map and Chat.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/index.css",
+        "frontend/src/screens/ChatScreen.tsx",
+        "frontend/src/screens/MapScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-authentication-using-internet-identity-and-associate-an-authenticated-principal-with-an-in-app-user-profile",
+      "featureTitle": "Implement authentication using Internet Identity and associate an authenticated principal with an in-app user profile.",
+      "files": [
+        "frontend/src/components/AuthGate.tsx",
+        "frontend/src/components/SignedInStatus.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-profiles-containing-at-minimum-display-name-parent-role-mom-dad-other-u-s-location-input-state-optional-city-and-an-availability-status-for-appearing-as-active-on-the-map",
+      "featureTitle": "Implement user profiles containing at minimum: display name, parent role (Mom/Dad/Other), U.S. location input (state + optional city), and an availability status for appearing as active on the map.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileEditor.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/constants/usStates.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-u-s-focused-glowing-activity-map-view-that-displays-currently-active-users-as-glowing-markers-refreshed-periodically-to-approximate-real-time-updates-without-websockets",
+      "featureTitle": "Build a U.S.-focused glowing activity map view that displays currently active users as glowing markers, refreshed periodically to approximate real-time updates without WebSockets.",
+      "files": [
+        "frontend/src/components/ActivityMap.tsx",
+        "frontend/src/constants/usStateCoordinates.ts",
+        "frontend/src/screens/MapScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-in-need-of-a-friend-instant-chat-feature-that-matches-a-user-with-an-available-active-user-or-a-queue-and-enables-a-simple-judgment-free-1-1-conversation-thread-with-periodic-refresh-polling",
+      "featureTitle": "Implement an “In Need of a Friend” instant chat feature that matches a user with an available active user (or a queue) and enables a simple, judgment-free 1:1 conversation thread with periodic refresh (polling).",
+      "files": [
+        "frontend/src/screens/ChatScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-lightweight-judgment-free-ux-guardrails-a-visible-short-conversation-guideline-and-quick-actions-to-end-chat-and-report-block-the-current-chat-partner-with-server-side-enforcement-of-block-for-future-matching",
+      "featureTitle": "Add lightweight “judgment-free” UX guardrails: a visible short conversation guideline, and quick actions to end chat and report/block the current chat partner (with server-side enforcement of block for future matching).",
+      "files": [],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-non-blue-non-purple-visual-theme-colors-typography-spacing-and-component-styling-appropriate-for-a-calm-supportive-social-app-and-enforce-it-consistently-across-onboarding-map-and-chat-screens",
+      "featureTitle": "Define and apply a coherent, non-blue/non-purple visual theme (colors, typography, spacing, and component styling) appropriate for a calm, supportive social app, and enforce it consistently across onboarding, map, and chat screens.",
+      "files": [
+        "frontend/src/components/ActivityMap.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-empty-loading-error-states-for-map-and-chat-flows-including-waiting-for-a-friend-state-and-ensure-the-app-remains-functional-with-no-other-users-online",
+      "featureTitle": "Add basic empty/loading/error states for map and chat flows (including “waiting for a friend” state) and ensure the app remains functional with no other users online.",
+      "files": [
+        "frontend/src/screens/ChatScreen.tsx",
+        "frontend/src/screens/MapScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-image-assets-and-render-them-from-the-frontend-as-static-files-under-frontend-public-assets-generated",
+      "featureTitle": "Generate and include required static image assets, and render them from the frontend as static files under frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/components/ActivityMap.tsx",
+        "frontend/src/components/AuthGate.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

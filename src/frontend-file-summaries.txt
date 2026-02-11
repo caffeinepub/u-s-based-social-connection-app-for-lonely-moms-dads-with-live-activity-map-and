@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that handles authentication flow, profile setup gating, and renders the appropriate screen (AuthGate, ProfileSetupModal, or AppShell) based on user state.",
+  "frontend/src/components/AppShell.tsx": "Main application shell with header (logo, profile button, signed-in status), tabbed navigation between Map and Chat screens, footer with attribution, and profile editor dialog.",
+  "frontend/src/components/AuthGate.tsx": "Onboarding/login screen with app branding, feature highlights, and Internet Identity login button for unauthenticated users.",
+  "frontend/src/components/SignedInStatus.tsx": "Dropdown menu component displaying user profile information (name, location) with avatar initials and logout action.",
+  "frontend/src/components/ProfileSetupModal.tsx": "First-time profile setup modal that collects user's display name, parent role (Mom/Dad/Other), U.S. state, and optional city.",
+  "frontend/src/components/ProfileEditor.tsx": "Profile editing form component allowing users to update their display name, parent role, state, and city information.",
+  "frontend/src/screens/MapScreen.tsx": "Live activity map screen with availability toggle, refresh button, active user count, and ActivityMap component displaying glowing markers.",
+  "frontend/src/screens/ChatScreen.tsx": "Chat screen placeholder showing \"coming soon\" message for the instant friend chat feature.",
+  "frontend/src/components/ActivityMap.tsx": "Interactive U.S. map visualization displaying active users as glowing markers with tooltips showing user details, positioned by state with jitter to avoid overlap.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including profile management, active users polling (30s interval), availability updates, and heartbeat maintenance.",
+  "frontend/src/constants/usStates.ts": "Array of U.S. state objects with code and name for state selection dropdowns.",
+  "frontend/src/constants/usStateCoordinates.ts": "Mapping of U.S. state codes to approximate x/y percentage coordinates for positioning markers on the map image.",
+  "frontend/src/index.css": "Global styles with warm neutral color palette (sage green primary, peach accents) using OKLCH color system, custom glow animations for map markers, and light/dark mode support.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom colors, border radius, box shadows (including glow effect), and animations for the warm, supportive design system."
+}
